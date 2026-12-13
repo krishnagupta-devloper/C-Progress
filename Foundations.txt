@@ -1,0 +1,737 @@
+Why I prefer typing std instead of using namespace std?
+        because on longer term it build my habit to avoid using unnecessary namespaces to avoid namespace conflict
+
+
+keyword for constant is const
+in precision float<<<<Double as double is stored in format of {decimal part}E{place value power} :: {decimal part} x10^{power}
+
+#Numeric Functions:
+        sqrt(num)
+        pow(num,power)
+        NAN ----> means Not A Number
+        inf---->infinity
+        -inf----->negative infinity
+        remainder(dividend,divisor)------>just like % but can also give float value and operate on float values
+        fmax(,)----->two arguments
+        fmin(,)----->two arguments
+        ceil()--->least possible integer greater than the argument passed
+        floor---->greatest possible integer smaller than argument passed
+        trunc()---->removes the decimal part
+        round()---->round up the numb and the turning value is .50
+
+
+String -----> class: <string>
+A normally initialised string in C++ is editible unlike Python
+
+Normal Initialisation:
+                      std::string {var name}= {string value};------>cin object only takes one word and then it stop taking input and the remaining entered string stay in floating space
+C style string Initialisation:
+                      char {variable_name}[{size if you know that not the value}] = {value};---->Can only alter with index method {Name}[index]={value};
+
+#C String stores "{originial string value}/0"
+
+#How to take input from user for C++ string:
+        std::string name;
+        getline(std::cin, name);----> The most common way to take multi world string as input
+        cin.getline();---->this was made way before strings and it knows only how to take int and float as inputs so we are never going to need it
+
+
+
+Can access any element from the string in this format {VARNAME[index]}
+Concatenation is allowed in strings using '+' operator
+
+#Methods are just functions attached to an object ---->format: .function_name()
+Format: {Object name}.method
+
+String Functions:
+        .length() or .size() returns the length of a string
+        .append()----->exactly like +=
+        .insert(index,value to be inserted)
+        .erase(starting index,number of charecters)
+        .pop_back()---->pop last element
+        .replace(index where it should be replaced,number of charecters it should replace,new strings replacing)---->
+        .find("substring you want to find")---->returns the starting index
+        .substr(index,size of charecters)----->to extract the substring at a specific position
+        .find_first_of({string value})----->check if any charecter in substring passesd occurs in string and returns first occurence index 
+            !------>returns a long int if not found cuz it returns -1(npos - no position) in an unsigned long int variable 
+        .compare(other string)----->returns 0 if its true and they matches and any non zero number when not
+
+#Literals:
+        'auto' keyword ---> determine data type in case of data overflow using suffixes
+
+#Escape Sequences:
+
+Escape  Sequence Name	        What it does
+\n	Newline	                Moves the cursor to the beginning of the next line.
+\t	Horizontal tab	        Inserts a standard tab space.
+\r	Carriage return	        Moves the cursor back to the start of the current line (overwriting existing text).
+\b	Backspace	        Moves the cursor one character backward.
+\v	Vertical tab	        Moves the cursor down to the next vertical tab stop.
+\f	Form feed	        Advances to the next page (historically used for printers).
+
+
+Punctuation & Special Characters
+
+
+Escape  Sequence Name	What it does
+\\	Backslash	Prints a literal \ character.
+\'	Single quote	Prints a literal ' character (useful inside char literals like '\'').
+\"	Double quote	Prints a literal " character (useful inside strings like "He said \"Hi\"").
+\?	Question mark	Prints a literal ? (historically used to avoid trigraphs).
+
+
+Control & Numeric Representations
+
+
+Escape  Sequence Name	        What it does
+\0	Null character	        Represents ASCII 0; marks the end of C-style strings (char[]).
+\a	Alert (Bell)	        Triggers an audible beep or visual alert in the terminal.
+\xhh	Hexadecimal value	Represents a character using its hex ASCII code (e.g., \x41 is 'A').
+\nnn	Octal value	        Represents a character using 1–3 octal digits (e.g., \101 is 'A').
+
+
+#Hexadecimal(radix=16) and Octal(radix=8):
+        A---->Binary---->B
+        B---->Binary---->A
+
+        for Hexadecimal prefix with 0x
+        for Octal prefix with 0
+
+        for printing in terms of hex we go <<std::hex<<{variable name}
+        for printing in terms of octal we go <<std::oct<<{variable name}
+
+#Concept:the way operators handles data types
+By ex:
+        i)int a = 10/4;---->stores an integer 2
+           -->data type int as well as 10/4 gives int as it is a integer division
+        ii)double a = 10/4;----->still stores an integer 2
+           -->data type double but 10/4 is still an integer division
+        iii)double a = 10.0/4;---->stores a floating point 2.5
+           -->data type is double as well as 10.0/4 is floating point division 
+
+#Operators and their Precedence and Associativity----------------------------------•
+                        ▼                                                          ↓
+                Scope resolution(::)---->Highest Priority                     Left-to-right
+                Urinary Operators---->Second                                  Right-to-Left
+                Binary Operators---->Third(internally BODMAS)                 Left-to-right
+                Ternary Operators---->last                                    Right-to-left 
+#Control Flow:
+        #Branching(if else statements AND Switches):
+            •if else statements:
+                if(condition A){------------>Only one
+                        \\block of code
+                }
+                else if(condition B){ ------->multiple allowed
+                        \\block of code
+                }
+                else{----------------->even if it's not there it's fine
+                       \\block of code
+                }
+           •Switch statements:
+                switch(argument){                     ------------>argument should be integral like int long or long long
+                        case {value of that argument}:
+                                \\code
+                                break;
+                        case {value of that argument}:
+                                \\code
+                                break;
+                        default:                  ------->like else statement in if else
+                                \\code
+                                break; 
+                }-----------> You can just pass exact value of the argument unlike the if statements
+        
+        #What's an enum?
+                use to define a mini data base -----------> enum {data base name}{data base values inside curly braces seperated by a comma}
+                        then you can just:
+                                enum seasons{Winter,Summer,Autumn,Spring}
+                                seasons variable_name = Winter;
+                                if we use the keyword class?
+                                        enum class Season{Winter,Summer,Autumn,Spring}
+                                        Season var = Season::Winter;
+        
+        #Looping(while,do while,for):
+            •-----> Initialisation → Condition → Updation
+        
+            int i;
+            while(condition){
+                \\Block of Code
+                Updation;
+            }
+
+            for(Initialisation; Condition; Updation){
+                \\block of code
+            }
+
+            \\runs atleast once
+            Initialisation
+
+            do{
+                \\code
+            }
+            while(condition); ----->if ture it'll go back to do block otherwise it will terminate
+             
+        Indefinate loop -----→A infinite loop which needsto be terminated manually
+
+                
+
+#Comparision Operator:
+        ==      --->Equal To
+        !=      --->Not Equal to
+        >=      --->greater than equal to
+        <=      --->less than equal to
+        >       --->greater than
+        <       --->less than
+
+#Logical Operator:
+        &&   ---> AND operator 
+        ||   ---> OR operator
+        !    ---> NOT operator
+
+#Jump Statements:
+        break; ----> skips the whole block if executed 
+
+        continue; -----> shfts to next iteration
+
+        can be used with if else statements inside loops or blocks
+
+Ternary operator ----->  (condition)?(Statement if condition is true):(Statement if conditionis false)
+
+#Arrays:
+        what is an array?Just a Linear Sequential Order of SIMILAR Data Type --------->Statically Sized means once initialised can't be increaded or decreased
+        Have indexing to make accessing easier from 0 to Size - 1 or from -size(left) to -1(right)
+        
+        Format:
+                {data type} {Array Name}[size] = {values in curly braces seperated by comma};
+        How to access? Name[index];
+        for size we use sizeof(array name) -----> but it returns number of elements in bytes so to get number of elements in an array we use
+                sizeof(Array) / sizeof(int) -----> size of a byte
+        
+        How to fill an array from input?
+                Get the number of elements the user wants to enter in that moment from the user and call it Input for now And then run a loop tht times from 0 to Input-1 means just i<Input and pass the ith+1 element at ith index 
+                array[i]=the variable in which you took the element 
+                for mantaining a long time array you can also make a variable remembering how many elements are already entered and then we can just add more elements in the array later
+
+
+Vectors: 
+        Nothing but just a dynamically sized array
+        Format:
+                have to include <vector>
+                std::vector<datatype> Name = {values in curly braces seperated by comma};
+                std::vector<int> a(5)   \\ 5 elements, all 0
+                std::vector<int> b(5, 7);      \\ 5 elements, all 7
+                std::vector<int> c(3, -1);     \\ {-1, -1, -1}
+
+                Name.push_back(element to append)----->to append an element
+                can access element like Name[index];
+                Name.pop_back()---->removes the last element
+                Name.size()----->returns the number of elements(used storage/space)
+                Name.capacity() ---->returns the allocated storage/space(used + spare)
+                Note:Once Size Exceeds the capacity the compiler reassign more capacity to the vector (A GCC compiler does the capacity twice of earlier and MSVC does it 1.5x times)
+                Indexing Start from 0 goes to Size-1 like usual
+
+                for memory methods refer to geeksforgeeks article on vectors
+                for accesing shared memory with a vector in main space to a vector inside a function you have to pass std::vector<int>{obviously its just the data type of a vector like you do with a int} then when choosing argument name you just can't say name you should say &name
+                like this 
+                        std::vector <int> &Name -----> &Name is just the refrence
+
+
+STL (Standard Template Library)----->Collection of classes tht gives functionality for C++ devlopment
+
+#Templatized Arrays:
+        A normal array wrapped inside an object
+        Statically Sized unlike vectors But Remember thier lengths unlike array
+        Passed By Value means we have to give refrence in a function like vectors unlike arrays which are passed by their refrences already
+        But for large array it is preffered to use &Name cuz by value its gonna be really memory biting
+        A Normal array with some extra capabalities like methods
+        have to include<array>
+        Format:
+                std::array <datatype,size> = {values in curly braces with commas}
+                access normally Name[index]
+        Methods:
+                Name.size()---->Size of Templatized Array
+
+#Range Based Looping
+        for(data_type_of_elements_of_master_data iteration variable : Master_Data_Name )
+
+        master data is the data we are getting values from
+        eg)
+                for(int n : array)----->where array is obviously an array but of data type int
+                for(char n : string)---->where string is obviously an string and it obviously haves char as smallest element
+
+#Introduction to IO stream
+        Buffer ---> The area between input stream and actual console in which is dumped to console once we press enter in our input stream
+        cin is just an object from istream class
+        but we can make our own input object which takes input from a file instead console lets say input from ifstream class 
+        same goes with cout ---->from ostreaam
+        but we can make our own custom object lets say output from class ofstream which gives output in file instead the console
+
+        #Hands-On:
+                Writing in that file:
+                        
+                        #include<fstream> ---->file stream
+                        make a variabe name what you will call your output file stream object
+                        std::ofstream name;
+                        open that file
+                        name.open("Hello.txt",mode);------------------•
+                        or just do this                          •---->automatically create a new Hello.txt if it doesn't exists already
+                        std::ofstream name ("Hello.txt",mode);--------•
+                        do name.close() in the end but it automatically do so and its preffered to do so
+                        mode is write by default means it will overwrite but for appending it is
+                        std::ios::app
+
+                        for custom files use string to take input of file name
+                
+                Reading from a file:
+                       
+                        make a variabe name what you will call your input file stream object
+                        std::ifstream name;
+                        name.open("Hello.txt");------------------•
+                        or just do this                          •---->doesn't automatically create a new Hello.txt if it doesn't exists already
+                        std::ifstream name ("Hello.txt");--------•
+                        use loop
+
+                        std::vector<std::string> List; 
+                        std::string temp_variable;
+                        std::string line;
+                        while(input objet name >> temp_variable)  \\means this will run if the input is succesfull and it takes only till it finds white space or \n
+                                               •------------------->this is input operator means flow of data
+                        {
+                            List.push_back(temp_variable);----->but it'll take only one word because of the destination is string but white space is not
+                            so we can do this
+                            getline(input stream onject, line variable name);
+
+
+                        }
+
+                
+        #Methods:
+                .is_open()------->check if file opened or not
+
+
+#Functions, Methods, Static Methods and Constructor Deconstructor:
+        Methods are just functions attached to an object
+
+
+        Class ---->Blueprint of making an object
+        an object is an instance of an Class
+        and methods are attached to either class or an object
+
+        a method tied to class is called static method
+        a method tied to just an object is called method
+
+
+        constructor is just a function with no return type and nope its not void function 
+        it is represented by ctor
+        called when a object is created
+
+        a destructor is just like constructor
+        shothand is dtor
+        called when an object is deleted
+
+#Code Refactoring is nothing just keeping your code clean and more understandable
+
+#Multidimensional Array:
+        int array[][] = {{1,2,3},{4,5,6},{7,8,9}};
+                  • •---------->the size of internal array you must enter
+                  •----------------------------->the number of diffrent arrays inside the actual array which the compiler can fetch by itself
+        accessing -----> array[row][coloumn]
+        for accesing we gotta run nested loop 
+        one for each row and one for element inside that row
+
+#Nested Vectors:
+        std::vector<std::vector<int>>  name = {{1,2,3},{4,5,6},{7,8,9}};
+        accessing -----> just like Multidimensional array Name[row][coloumn] 
+        given below
+        for accesing we gotta run nested loop 
+        one for each row and one for element inside that row
+
+#const modifier:
+        we always can't guarentee if that function will change the array argument passed or not at its actual place
+        so we use const keyword in the argument type while defining function;
+        int function(const int data[])
+
+#Pass by value and Pass by Refrence:
+        Passing by value is assigning local scope and changing value inside the function won't affect the acual variable
+         
+        int example(int X){
+                \\Block of code
+        }
+        example(A)--------->A is passed by value and makes a copy so A won't be changed
+        But An Exeption
+        By this Syntax An Array is passed as a pointer not by value or most perfect term is decaying to a pointer means it losses its size and data type its just a pointer
+
+        Passing by refrence just gives you access to actual variable &A gives a pointer to the address of A 
+
+Only array can be altered in function as an argument by default all other data types needs to be passed by refrence to be altered
+
+#Swap Function with Passing by refrence:
+        
+        void swap(int &a, int &b){
+                int temp = a;
+                a=b;
+                b=temp;
+                std::cout<<a<<" "<<b;
+        }
+
+        int a = 10;
+        int b = 20;
+        swap(a,b)
+
+
+#Function Overloading:
+        Same Name Diffrent type of arguments
+
+        void hi(int a);
+        void hi(std::string b);
+        void hi(int a, int b);
+        avoid as much as you can
+
+#construct own data type
+        struct name{
+                data type Name;
+                  •        •      
+                  •        •
+                  •        • 
+
+        }
+        access Name.variable.name
+        
+
+#Default Arguments:
+                int Name(int x;int y; int z=15)
+
+#MultiFile Compilation:
+                --•---->header file(.h)---->declarations
+        A program-•---->implementation file(.cpp)--->definations
+                --•---->main working file(.cpp)--->calling
+
+        
+        A normal header file looks like this:
+
+        #ifndef Name of File in capital letters, and the dot is replaced by an underscore. 
+        #define Name of File in capital letters, and the dot is replaced by an underscore. 
+        .
+        .
+        .
+        #endif
+
+for MultiFile Compilation terminal command is :
+        g++ File1.cpp File2.cpp .....
+        then just ./a.out
+
+#MakeFiles:
+        A file that automate the Compilation process
+
+        How to Create One?
+        create a new file named makefile 
+        in that makefile write
+        Name of the application : sources in object file (File1.o File2.o ....)
+        {hit a tab}g++ File1.o File2.o -o Application Name
+
+        now out of tht tab define where that .o file came from
+        
+        File1.o : File1.cpp
+        {TAB} g++ -c File1.cpp      ----> -c flag gives .o file 
+
+        File2.o : File2.cpp
+        {TAB} g++ -c File2.cpp      ----> -c flag gives .o file 
+        
+        clean:
+            rm *.o Application Name          -----> * pulls all the files ending with .o and Application name file
+
+        then in the terminal you have to type in teminal make
+        
+        for the clean command run make clean
+
+#Intro To Namespaces:
+        Named Container or Scope used to group identifiers so that naming conflict doesm't arise
+
+        format:
+                namespace Name{
+                        define whatever you want to be part of this  namespace
+                }
+
+Function Templates: 
+        Helps with recurring ob=verloads of functions
+
+        template <typename T>
+        void FunctionName(T x, T y)
+
+Overloading Function Templates:
+        Can Make Various Overload Function in some statements
+
+
+#Introduction to OOPs(Object-Oriented Programming):
+        CLass ----->contains diffrent object 
+        What are structs?---->a smaller level
+        inheritance and Polymorphism
+        and all.......
+
+#Structs:
+        just class but for smaller conversion
+        Access Modifiers
+                Public Private Or Protected
+        and then a struct gets a access and structs are by default public and classes are by default private 
+        and you can change both
+        often used for plain odd data structs (PODS) ---->means just storing data not functionality
+
+        #Hands-on with struct:
+                struct name(eg: Arch){
+                        define all the variable here no matter the datatype you can also give default value
+                        eg:
+                        std::string Name;
+                        int Age;
+                        std::string get_admission_no(){
+                                return Admission_no;
+                        }
+                        private:
+                                std::string Admission_no = "2026B01010507";
+
+                };----->put semiolon to close a struct
+
+                to use:
+                        Arch User1;
+                        User1.Name = "Krishna";
+                        User1.Age = 17;
+                        User1.Admission_no = "2026B01010507";---->We can't do this since this is inside private access modifier
+                         But we can use these private variables inside the struct
+
+#Classes and Objects:
+        The Process of going from classes to objects is called instantiation
+        its like creating own datatype whose functionality is decided in the class
+        Constructor same named function as class inside the class
+        Operator Overload is just altering the operators function according to our class
+        a static member is just a variable tied to the class
+
+        #Hands-on:
+                class name(eg: Arch){
+
+                        define all the variable here no matter the datatype you can also give default value and functionality
+                        eg:
+                        std::string Admission_no = "2026B01010507";
+                        public:
+                        std::string Name;
+                        int Age;
+                        std::string get_admission_no(){
+                                return Admission_no;
+                        }
+                };
+        
+        #Working With Objects:
+                Arch User;
+                User.Name = "Krishna";
+
+                std::vector<Arch> Users;
+                Users.push_back(User);or Users.push_back(Arch());
+                                                            •--------->Constructor : Same name as the class
+                                                                          •----->its gonna push the default name to the class means a empty user
+
+#Intro to Constructor:
+        a function which is called when a class is instantiated
+        Same name as the class
+        it is implicitially genrated with the class but when genrated implicitially it does basic bare minimum so we should genrate it ourselves
+        How to do so?
+        In Public domain do this:
+
+        Class Name(std::string Name){
+                this->Name = Name;  --------------->use this-> Keyword if parameter and object have same name
+                 ↓     ↓      ↓  
+        keyword      object  parameter with same name
+                inside the class  
+        };
+
+
+        #Custom Destructor is also possible it gets called while deleting an object
+        Similar as Comstructr but just this 
+
+        ~Class name(){
+                \\code
+        }
+
+
+#Encapsulation:
+        Controlling what people using our classes can see and can't so it remaines simple
+        Ways to do Encapsulation 1: Access Modifiers we studied
+                                 2: Getters and setters
+
+#Getters And Setters:
+    Getters will get make sure the value coming out the private objets is presented in appropriate way
+    Setters will get make sure the value going in the private objets is in appropriate way
+    
+    Hands-on:
+        std::string get_status(){
+                return status; ----------> status is not in public domain        •This is Getter
+        }
+
+        void set_status(std::string status){
+                this->status = status; ----------> status is not in public domain    •This is Setter
+        }
+
+#Static Data Member:
+        static int user_count;
+        we can do increament and decrement in this static thing a=using constructor and destructor
+        for initialisation of static data member we have to put it =0 or anything outside the class as just instantation don't assign address to static datas
+
+#Operator Overloading
+        Defining a operator in a class:
+                {Operator return type} operator {symbol} (argument){
+                        \\function
+                }
+        Hands-On:
+                class Position{
+
+                        int z=10;
+                        public:
+                                int x=10;
+                                int y=20;
+                                Position operator + (Position pos){
+                                        Position new_pos;
+                                        new_pos.x = x + pos.x;
+                                        new_pos.y = y + pos.y;
+                                        return new_pos;
+                                }
+                                bool operator ==(Position pos){
+                                        if(x==pos.x && y==pos.y){
+                                                return true;
+                                        }
+                                        else{return false;}
+                                }
+                };
+
+                int main(){
+                        Position pos1,pos2;
+                        Position pos3 = pos1 + pos2;
+                }
+
+#Overloading insertion(<<) and extraction(>>) operator:
+        Overload Outside any block
+        not the same syntax as normal operator cuz it got diffrent type of element on both side
+
+        std::ostream& operator <<(std::ostream& cout,Position pos){
+                cout<<"The Coordinates are:("<<pos.x<<","<<pos.y<<")\n";
+                return cout;
+        }
+
+        std::istream& operator >>(std::istream& cin,Position& pos){
+                std::cout<<"Enter X coordinate:";
+                cin>>pos.x;
+                std::cout<<"Enter Y coordinate:";
+                cin>>pos.y;
+                return cin;}
+
+#Freind Function:
+        A function which lives outside of the class but can access the private things inside a class 
+        How do we define it? First, we have to do one inside of that class. We have to use a keyword `friend` to declare that friend function. 
+
+        Let's take an example of our position class. Inside that position class, I will do something like this: `friend void function name (parameters);` 
+        freind void {function name}(parameters);
+
+        After this declaration, we can define that friend function outside of the class, and that function's definition can easily use the private parts of that class as well. 
+        
+        But how is this better than getters and setters? It's not better, It's an alternative we have. 
+        The getters and setters need to be declared as well as defined inside the class, 
+        whereas friend functions just need to be declared inside that class, and we can define them outside of the class as well. 
+        Another point, it has over getters and setters. It is not a class-defined function, so you can use it without the class name in front of it, using it as a method. 
+        Using this, we can also put `ostream` and `istream` custom input/output functions inside the class, so it doesn't even look visible to the user. Also, it gets able to use the private things of the class. 
+        No boundation that you have to define that function outside that class. You can declare as well as define that function inside the class to make the code invisible to the user. 
+
+#Habit:
+        From now on, whichever project you are working on, try to maintain three or four different files:
+                1. A header file, which will include all the declarations and all.
+                2. An implementation file, which will include all the classes, functions, and definations.
+                3. The main file on which you are working.
+        Try to maintain them and use `#include` functions and `#include` header files in that main file to attach those files. After all that, make a make file for your project.
+
+#Inheritance and polymorphism :
+        The concept of inheritance and polymorphism comes with the top concept that when you define a class, there can be subclasses under them. 
+        You have a class of users where you are defining variables like email, Gmail name, last name, first name, and contact numbers of a user. 
+        Inside of them, you also have to assign the subclasses of those users, like teachers, students, guardians, and all. 
+        The concept of inheritance and polymorphism comes with the concept of subclasses. 
+
+#Base class, subclasses, and inheritance :
+        Class Location : Position{
+                //block of extra code
+        };   ------>Here, the context is clear. It is defining a new class named `Location`, but since we already have a class named `Position`, the colon is saying that the class `Location` we are making now is inheriting the values from `Position`.
+        By inheriting, it means all the variables and object members we defined in `Position`. We don't need to define them again in `Location`, and they are inherited from `Position` to `Location`.
+        By inheritance, it doesn't mean that it is including the values, because it's not the values. A class stores the type of a member. `Location` has the member type of members, meaning `Location` will just get all the data types, like `int x`, `int y`, and `int z`, for coordinates. It won't have any value for any coordinate we stored earlier.
+        Think of it this way: `Location` is just `Position`, but with extra features. It inherited the members of `Position`, and now we can add its own members inside `Location`. 
+
+        if you want that only the public members of a class are inherited into another class? You can just use this syntax:
+        class Location : Public Position{
+                //block of extra code 
+        };
+
+        This inheritance thing: the base class is `Position`, from which `Location` is inheriting the members, and `Location` is a derived class. 
+
+        The process goes like this:
+        1. You declare that derived class in the header file.
+        2. You tell that this class is inherited from the first class.
+        3. In the header file, you also declare the extra features or functions that the derived class has.
+        4. You define those extra functions which the derived class has in the implementation file Importing the header file into the implementation file 
+
+        The syntax goes like :
+
+        Location::Function(parameters){
+                //define                         ------> Here, the function I wrote is the function you declared when you were telling the compiler that `Location` is a derived class from the class `Position`. 
+                                                         You declared that function name with its parameter inside the header file. Now you are just defining that function: what that function will do. 
+        }
+
+
+        #Flow of constructor:
+                The flow of the constructor in this process. Let's take an example. We have made a member in class Location, which is inherited from the class Position. 
+                The constructors runs like that:
+                1. The constructor of the Position class will run. It will mean that a member anywhere in the code has used the class Position. It didn't use the position directly, but indirectly, because it directly use the class Location, but indirectly it is inherited from Position.
+                2. Then the constructor of the Location class will run, as the member is directly calling the class Location.
+
+#Polymorphism :
+        Polymorphism means something that can take different variations and faces according to the context. 
+        In programming, by polymorphism, we mean a function which is defined in some other classes, but it can perform different actions according to the situations where it is called. 
+
+        Defining a polymorphic function, we have to use a keyword called `virtual`. 
+        What does the `virtual` keyword do? 
+        The `virtual` keyword tells the compiler that the function we are defining can be overwritten in subclasses. 
+        Let's say we declared a function named `options` in our `position` class, which is the base class of our project. 
+        Now we have so many subclasses of that base class, let's say `locations`. 
+        What will that `virtual` keyword do? The `virtual` keyword will tell the compiler that the function `option` can be overwritten in subclasses. 
+        It can perform different actions when it is called in those subclasses and will perform a different action when it is called with the base class `position`. 
+
+        Syntax: 
+                virtual Function_name(parameters){
+                        //defination
+                }
+
+        Words, polymorphism is nothing. It's like the selection of which function to run at runtime.
+        Let's say you have a base class `Position` and you have a subclass called `Location`. In the base class, you define and declare a function called `output`. 
+        Then you inherit that class into `Location`, and then you make an object of the `Location` class and then use that `output` function: `location.output()`. 
+        It will use the definition from the user class because we don't have a specific definition in the `Location` class for the `output` function.
+        Second category is:
+        - We have an `output` definition in the user class.
+        - We have an `output` definition in the `Location` class, and then we are calling an object of `Location`: `location.output()`. Since the label is `location`, so it will check the definition of `output` in the `Location` class. It will find it, so it will run `Location`'s `output` definition.
+        - If we do the same with the user's object without the `virtual` keyword, we type `user.output()`, then it will run the definition of `output` in the user class because the label is `user`.
+
+        Now, the polymorphism comes with the keyword `virtual`. If we put the `virtual` keyword while defining and declaring the function in the users (meaning the base class), we will tell the compiler that this function is changeable in subclasses. 
+        Let's say we have an object in `Location`.    
+
+        Location loc;
+        Position& u = loc;
+
+        Now what this code will do? It will set a variable or object `u` as a reference to the object `loc`, which is defined under the `Location` class.
+        What will that object `u` store? The object `u` will store a reference point to the object `loc`.
+        Whenever we use `u.output()`, it won't run the definition of `position` in the definition of `output` in the `position` class. 
+        Even if the label is `position`, it will check for the definition of `output` in the `Location` class because it is not an object itself. It is just a reference point to another object from the Location class. 
+
+        Polymorphism, don't do anything else. It just does one thing: it will just make you use any object. If you want to use it as a user, if you want to use it as a position, if you want to use it as a location, you just have to reference that object into another object from the other class. 
+
+        Location loc; ------>loc is an object in Location of class. 
+        Position & p1= loc;  ----->The ampersand sign in between `position` and `p1` is not making a new object. It is just making sure that `p1` is a variable which is referencing the object `loc` in the `Location` subclass, so you can use `loc` as a `position` object now. 
+        Now what do i mean by "use it as a position object." ?That, by this, you can pass that loc variable into any function which especially needs a parameter of the user class .
+
+        A function() is a function which needs a parameter (User user)  ----------->Parameter `user` is an object from the `User` class, so we can't pass `loc` directly in this function. What can we do? We can do one thing: we can pass `loc` as a reference. 
+
+        function (User & user) ----->By this parameter definition system, we can see that this function now doesn't ask for a special user object. It asks for a reference which is pointing towards a user object. 
+
+        And now we can easily pass that u we created earlier, which was referencing loc.
+
+        function(u);
+
+        We are just passing the loc variable (loc object) into the function as a parameter, but we are not passing it directly into the function. We are passing it as a refrence, so it also doesn't throw an error without any bug .
