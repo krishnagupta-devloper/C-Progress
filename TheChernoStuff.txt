@@ -84,4 +84,8 @@
             char a;
         };
 
-    
+    When to use Class and when to use Struct?No hard fast rule but most programmers use struct just to
+    group two or more diffrent variable while classes is for when you need to add functional object even 
+    though structs can also have functionality in cpp but most programmers prefer classes because of its inhertance.
+
+ 
