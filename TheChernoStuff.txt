@@ -1,0 +1,63 @@
+#Classes: 
+    Can create a whole variable type which will consist of different internal variables of similar or diffrent data type
+    how to write?written outside the main scope
+
+    class Name{
+        int x,y;
+        string A;  -----> Made a class
+        char a;
+    }
+
+    Name ObjectName; -----------> instantiated a object of that class type
+
+    Visibility:
+        if you right now assign some value to this object:
+        
+            ObjectName.a = 'A';
+
+        It will throw an Error, and it is because of the visibility of that class.
+        By default, the visibility of a class is private and the Content inside the private visibility thing of the class won't be available to the whole scope of the code, 
+        so we have to make it public manually. 
+        like this:
+
+        class Name{
+        public:
+            int x,y;
+            string A;  -----> Made a class
+            char a;
+        }
+
+        Now you can add a variable to that object from that class 
+        because now these variables used inside that class are public, 
+        so the instantiated object can use them now. 
+
+    Functions written inside a class is called their method and 
+    it don't require passing the object by refrence to change the value of refrence object.
+
+
+        for eg:
+
+    class Player{
+        public:
+            int x,y;
+            int speed;
+
+            void Move(int xa,int ya){
+
+                x+= xa* speed;
+                y+= ya* speed;
+
+            }
+    }
+
+    now you can access it like:
+
+        Player player1;
+        Player.x = 10;
+        Player.y = 20;
+
+        Player.Move(5,-5);
+
+    There is nothing extra which we can do with classes which we can't without classes.
+    Classes don't provide us any extra functionality they just organise our code into cleaner and more understandable bunch of code.
+    
