@@ -67,3 +67,21 @@
 
 #Classes vs Structs:
     There is only one small diffrence between class and struct and it's about visibility
+    The default visibility in Classes is Private,
+    While in a struct it is Public.
+
+    class Name{
+        public:
+            int x,y;
+            string A;  -----> Made a class, have to make the variables public manually.
+            char a;
+        };
+
+    struct Name{
+        private:
+            int x,y;
+            string A;  -----> Made a struct, have to make the variables private manually.
+            char a;
+        };
+
+    
