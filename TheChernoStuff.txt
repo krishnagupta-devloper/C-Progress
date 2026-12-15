@@ -6,7 +6,7 @@
         int x,y;
         string A;  -----> Made a class
         char a;
-    }
+    };
 
     Name ObjectName; -----------> instantiated a object of that class type
 
@@ -25,7 +25,7 @@
             int x,y;
             string A;  -----> Made a class
             char a;
-        }
+        };
 
         Now you can add a variable to that object from that class 
         because now these variables used inside that class are public, 
@@ -48,7 +48,7 @@
                 y+= ya* speed;
 
             }
-    }
+    };
 
     now you can access it like:
 
@@ -60,4 +60,10 @@
 
     There is nothing extra which we can do with classes which we can't without classes.
     Classes don't provide us any extra functionality they just organise our code into cleaner and more understandable bunch of code.
-    
+
+
+→NOTE:- The defination of a class always ends with a semi colon(;).
+
+
+#Classes vs Structs:
+    There is only one small diffrence between class and struct and it's about visibility
