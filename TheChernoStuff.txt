@@ -88,4 +88,68 @@
     group two or more diffrent variable while classes is for when you need to add functional object even 
     though structs can also have functionality in cpp but most programmers prefer classes because of its inhertance.
 
- 
+#Static:
+    Its use depends on where do you use that keyword
+
+    1) When used inside a function:
+        void counter(){
+            static int a=0;
+            a++;
+            std::cout<<a<<std::endl;
+            }
+
+        what did 'static' did here?well it made sure that this variable is initialised only once
+                                   and it retains its value through multiple function calls.
+
+        int main(){
+            counter(); -----> initialised a = 0 thus printed 1
+            counter(); ----->a is already 1 now so after a++ it prints 2
+            counter(); -----> similarily it prints 3
+        }
+
+    2)When used inside a class or struct:
+
+        A static variable inside a class or struct belongs to the class itself rather than any specific object. 
+        All instances share a single copy of that variable. In short,
+
+        class User {
+            public:
+            static int userCount; // Declaration
+            User() { userCount++; }
+        };
+
+        //Must be defined outside the class (or marked 'static inline' in C++17+ means you can define and declare both inside a class like this static int userCount = 0;)
+        int User::userCount = 0; 
+
+        int main() {
+            User u1, u2;
+            std::cout << User::userCount; // Output: 2
+        }
+
+        u1 and u2 share the exact same userCount variable, though its value can be changed from anywhere—not just constructors—because it is marked public.
+        if the static member variable is private we can't change it outside the class block yet assigining it outside main function like int User::userCount = 0; is not same at all. 
+    
+    3)Static member function in a class or methods:
+        A static class method can be called without creating an instance of the class.(Instantiating an object) 
+        Because it isn't tied to an object, it has no this pointer and can only access other static members of the class.
+
+        class Math {
+        public:
+            static int add(int a, int b) {
+                return a + b;
+            }
+        };
+
+        int main() {
+            int sum = Math::add(5, 3); // Called directly via class name
+        }
+
+    4)Static Global variable and Free Function:
+        When used outside of a class or function (at file or namespace scope), static restricts visibility to internal linkage. 
+        This means the variable or function can only be accessed within the specific .cpp file (translation unit) where it is defined, 
+        preventing naming collisions with other files during linking.
+
+        // File1.cpp
+        static int secretValue = 42; // Invisible to File2.cpp
+        static void helper() { }     // Invisible to File2.cpp
+
