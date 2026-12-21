@@ -118,7 +118,7 @@
             User() { userCount++; }
         };
 
-        //Must be defined outside the class (or marked 'static inline' in C++17+ means you can define and declare both inside a class like this static int userCount = 0;)
+        //Must be defined outside the class (or marked 'static inline' in C++17+ means you can define and declare both inside a class like this static inline int userCount = 0; or inline static int userCount = 0;)
         int User::userCount = 0; 
 
         int main() {
@@ -141,7 +141,7 @@
         };
 
         int main() {
-            int sum = Math::add(5, 3); // Called directly via class name
+            int sum = Math::add(5, 3); // Called directly via class name can't use class elements as parameteres
         }
 
     4)Static Global variable and Free Function:
@@ -153,3 +153,12 @@
         static int secretValue = 42; // Invisible to File2.cpp
         static void helper() { }     // Invisible to File2.cpp
 
+        unables the extern keyword in context of linking if you want to use that variable accross diffrent files.
+
+
+#Constructors:
+    A special function having same name as the class which gets called every time we instantiate an object of a class
+    Have no return type when defining just the same name as the class   
+    If you don't make a custom constructor there is a default constructor as well which have no operational work like an empty function
+    In java or other languages, default constructor sets the variable value to zero by default but you have to do it yourself in C++
+    

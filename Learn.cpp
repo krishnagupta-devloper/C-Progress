@@ -34,6 +34,6 @@ int main(){
         log.info("System running smooth!");
         log.warn("Keep the Usage optimised.");
         log.error("error code");
-        return 0;
         system("pause");
+        return 0;      
 }

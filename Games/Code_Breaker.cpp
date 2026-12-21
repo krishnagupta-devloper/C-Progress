@@ -40,7 +40,7 @@ void mechanism(int T){
             }
         }
         if(Bull==4){
-            std::cout<<"You got it!The Random number was"<<Ran[0]<<Ran[1]<<Ran[2]<<Ran[3]<<"You took "<<k+1<<" tries to do so\n";
+            std::cout<<"You got it!The Random number was "<<Ran[0]<<Ran[1]<<Ran[2]<<Ran[3]<<". You took "<<k+1<<" tries to do so\n";
             break;
         }
         else{
