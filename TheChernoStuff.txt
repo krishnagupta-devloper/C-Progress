@@ -162,3 +162,22 @@
     If you don't make a custom constructor there is a default constructor as well which have no operational work like an empty function
     In java or other languages, default constructor sets the variable value to zero by default but you have to do it yourself in C++
     
+    You can overload a constructor with diffrent parameters just like a normal function or method
+    To delete a constructor if you want from any class either put it in the private visibility as Log() {};
+    or to delete it in the public visibility do this instead Log() = delete;
+
+#Pointers:
+    Just the memory address of some memory in a computer
+    Very Important when it comes to data manipulation and alteration
+    
+    Null Pointers:
+        void*ptr = &Var; ------>here ptr now stores the address of var0
+    int pointer:
+        int* ptr =&var;
+
+    Diffrence? void pointer can't derefrence a variable as it won't tell the compiler how much bytes to update for example short for 2 bytes, int for 4 bytes,8 for long long.
+
+#Introduction to Heaps and Stacks:
+    Stacks----> Linear data that uses Last In First Out method(LIFO)
+    Heaps-----> A tree shaped priority structure in programming for data types that lives longer in our memories.
+    
