@@ -230,7 +230,7 @@
         delete p;               // plain delete for single items
         delete q;
         delete c;
-        
+
 #Pointers to Pointers:
     int a = 8;
     int * ptr =&a;
@@ -245,3 +245,47 @@
     char**c =char(*)&a;
 
 #Refrences:
+    Way for us to refer to a already existing variable, it's not pointers as pointers are a seprate variable storing address of an allocated memory
+    reference is just another name for an existing variable.
+
+    Format: int A = 8;
+            int& B = A;
+
+    Now A has also got another name, B, so we can change the value 8 by using B instead of A. 
+
+            B = 10;
+            std::cout<<A;  //Will print 10 not 8;
+            while int B = A; // Will just assign 8 into B and Changing B won't affect A.
+
+        So reference is just an alias not a memory address
+
+#Passing by Address:
+    void Increament(int * Val){--------> took parameter as pointer
+        (*Val)++;-----> dereferenced that pointer firest and then did the increament
+    }
+
+    int main(){
+        int a = 8;
+        Increament(&a);------>passed the address
+    }
+
+#Passing by Refrences:
+    void Increament(int & Val){--------> took parameter as reference/alias
+        Val++;-----> no need to dereference, did the increament through the alias
+    }
+
+    int main(){
+        int a = 8;
+        Increament(a);------>passed normally
+    }
+
+•Constraints of Refrences:
+    1. Whenever it is initialized, it should be declared in the same line of code.
+    2. If you declared it for a variable, you can't redeclare it for some other variable.
+       where as with pointer referencing, you can:
+
+        int * a = &b; ----->The Memory address  of b got stored in a. 
+        *a= = 10; ---------->Now we dereferenced the `a` pointer and change the value of `b` to 10. 
+        a= &c; ------>redeclared a, and now a is holding the memory address of c. 
+        *a = 15; ----->Now we dereferenced the `a` pointer and this time we change the value of `c` to 15. 
+

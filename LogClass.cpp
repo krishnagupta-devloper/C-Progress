@@ -25,15 +25,37 @@ public:
                 if (m_LogLevel >= LogLevelError)
                 std::cout<<"[ERROR]:"<<message<<std::endl;
         }
+
+        static void User_Workload(int & Load){
+                if(Load>0) Load = 0;
+                else if(Load==0) Load = 1;
+                else Load = 2; 
+        }
 };
 
 
 int main(){
         Log log;
-        log.SetLevel(log.LogLevelWarning);
-        log.info("System running smooth!");
-        log.warn("Keep the Usage optimised.");
-        log.error("error code");
+        int A;
+        std::cout<<"Enter Required Workload:";
+        std::cin>>A;
+        Log::User_Workload(A);
+        log.SetLevel(A);
+        switch (A){
+                case 0:
+                    log.info("System running smooth!");
+                    break;
+                case 1:
+                    log.warn("Keep the Usage optimised.");
+                    break;
+                case 2:
+                    log.error("error code");
+                    break;
+                default:
+                    std::cout<<"Indefinate Load";
+                    break;
+        }
+        
         system("pause");
         return 0;      
 }
