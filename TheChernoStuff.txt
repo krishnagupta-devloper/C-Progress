@@ -170,14 +170,78 @@
     Just the memory address of some memory in a computer
     Very Important when it comes to data manipulation and alteration
     
-    Null Pointers:
-        void*ptr = &Var; ------>here ptr now stores the address of var0
+    Void Pointers:
+        void*ptr = &Var; ------>here ptr now stores the address of Var
     int pointer:
         int* ptr =&var;
 
     Diffrence? void pointer can't derefrence a variable as it won't tell the compiler how much bytes to update for example short for 2 bytes, int for 4 bytes,8 for long long.
 
-#Introduction to Heaps and Stacks:
-    Stacks----> Linear data that uses Last In First Out method(LIFO)
-    Heaps-----> A tree shaped priority structure in programming for data types that lives longer in our memories.
+    Null Pointer:
+        void* ptr =NULL; or void *ptr = nullptr;
+        what does it do?A null pointer holds the value 0, but its physical meaning is that it points to nothing valid. This means the address that is stored in that pointer does not have a value yet. 
+        It is checked by `if (ptr)` or `if (ptr == nullptr)` to check a condition: whether that address holds a value or not yet. Casting it, like dereferencing `*ptr`, will give a crash because there is no value at that address yet. 
+        - In modern C++, it is more recommended to use `nullptr` instead of `NULL`.
+
+    When are `int` and `void` pointers used? 
+        The only difference between a pointer which has a defined type and a void pointer is that a pointer with a defined type tells the compiler what lives at that address. If it is an int pointer, it will tell the compiler that the value at that address is an integer, so that we can read and write it correctly.
+        A void pointer holds nothing but an address, so no type is allocated there. The compiler won't know which type of stuff lives at that address, so we have to cast it first to pass it for modification of that value at that address.
+        When a void pointer is used, the function must accept the pointer of any type. We can use a void pointer as a parameter for a function where we don't know what type of pointer we are going to get. A fixed-type pointer is something that we should be completely sure of to use it as a parameter. 
+
+
+    How to dereference a pointer? First, let's understand what dereferencing a pointer means. Dereferencing a pointer means accessing the value of the variable through its address. 
+
+    And how to do it?  well its simple,
+        *ptr = 10;
+
+        For this case, let's say we already had a variable, `var`, and we had 8 in that variable. 
+        We stored its address by referencing it in a pointer called `ptr`. Now we are using that pointer, `ptr`, like this to dereference its value of the variable `var` from 8 to 10. 
+
+#Heap Memory Allocation:
+    Heap memory is very different from the heap data structure. It is a memory which we ask our compiler to allocate to us before running the program. 
+    After running the program, we delete it to make it free, and until we free that memory, it shows as allocated. 
     
+    Now, we are going to write a mini program about how we can ask the computer to allot us some data in memory and then use the `memset` function to fill it all up with our desired value. 
+
+    first what does memset() function do?The `memset()` function takes as arguments:
+                                                1. the pointer, to know where the values are going to be filled
+                                                2. the desired values
+                                                3. the size of the bytes we are going to fill with those values
+
+    char* ptr = new char[8];
+
+    Now, what did we do here? Well, `char` is a data type which takes only just 1 byte of data, but we assign that this pointer is a `char` pointer which holds the address of heap memory of 8 bytes of array data. 
+    
+    memset(ptr,0,8);
+
+    Here, we use the `memset` function to putting zero as values in consecutive 8 bytes starting from the pointer named `ptr`. 
+    And since this data is heap-allocated, we must delete this array data after we have done our work, so we will delete it after using the `ptr` pointer. 
+
+    delete[] ptr;
+
+    There are three more types we can use the heap memory in:
+
+        int* p = new int;       // space for ONE int (4 bytes), value uninitialized
+        int* q = new int(5);    // one int, initialized to 5
+        char* c = new char;     // one char (1 byte)
+
+        *q = 20;
+
+        delete p;               // plain delete for single items
+        delete q;
+        delete c;
+        
+#Pointers to Pointers:
+    int a = 8;
+    int * ptr =&a;
+    int** buffer =&ptr;
+    int*** ptr2 = &buffer;
+
+    Here is what is happening: we have an integer-type variable `a`, which has the value 8, whose address is stored in an integer pointer named `ptr` and it is pointing to an integer. , whose address is stored in a integer pointer named `buffer` which is a 'int**' pointer pointing to `int*` pointer , whose address is stored in a integer pointer named `ptr2`which is a 'int***' pointer pointing to an `int**` pointer . 
+
+    Now, the thing is, pointers to pointers don't have to be the same data type. We can use different data types in it, but we have to cast the previous pointer to the data type we are using now. 
+
+    int*a =&b;
+    char**c =char(*)&a;
+
+#Refrences:
