@@ -197,6 +197,30 @@
         For this case, let's say we already had a variable, `var`, and we had 8 in that variable. 
         We stored its address by referencing it in a pointer called `ptr`. Now we are using that pointer, `ptr`, like this to dereference its value of the variable `var` from 8 to 10. 
 
+#The NEW keyword:
+    the keyword is used to allocate the specified amount of heap memory
+    new keyword search for a memory address that have required number of bytes available continously from free list(maintains address of data addresses that have free unallocated memory)
+
+    Format?Just like normal data:
+
+    int *a = new int; --------> got the address of 4 bytes data
+    int *a= new int[50];------>50 integer means 200 bytes of data
+    Entity *a= new Entity[50]; ---->Let's say Entity is a class, and it holds a string value. By defination,a string value, which allocates 28 bytes of data. This will ask for 50 × 28 bytes of data. 
+
+    Entity *a= new Entity();-------->Won't just ask for a single Entity object, but also call the constructor Entity.
+    
+
+    What does calling a `new` keyword do? Calling a `new` keyword calls for a C function called `malloc()`.That `malloc()` function will take the size of the memory in bytes as the parameter, and its full form is memory allocator. It will allocate that byte of memory inside our memory and return a void pointer.  
+
+    just like this in C:
+        Entity * e= (Entity*)malloc(sizeof(Entity));
+
+    malloc() function does not call the constructor but new keyword do if you want it to.
+
+    But for Freeing memory allocated by new we use delete or delete[]
+    by malloc we use free(pointer name where we stored the returned variable)
+    delete() calls the destructor but free() doesn't 
+
 #Heap Memory Allocation:
     Heap memory is very different from the heap data structure. It is a memory which we ask our compiler to allocate to us before running the program. 
     After running the program, we delete it to make it free, and until we free that memory, it shows as allocated. 
